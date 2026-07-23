@@ -43,10 +43,11 @@ class LLMClient(Protocol):
 
 
 class AnthropicClient:
-    def __init__(self, model: str = MODEL, max_tokens: int = 8000):
+    def __init__(self, model: str = MODEL, max_tokens: int = 8000, timeout: float = 120.0):
         import anthropic
 
-        self._client = anthropic.Anthropic()  # resolves ANTHROPIC_API_KEY / profile
+        self._client = anthropic.Anthropic(timeout=timeout)  # resolves ANTHROPIC_API_KEY / profiletimeout so a stalled connection
+        # raises APITimeoutError instead of hanging indefinitely.
         self._model = model
         self.model = model  # public, for cost attribution
         self._max_tokens = max_tokens
