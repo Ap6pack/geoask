@@ -49,11 +49,13 @@ def reference_table(source) -> list[tuple[str, set[str]]]:
 
 def run_audit(client: LLMClient, source) -> list[QueryOutcome]:
     outcomes = []
-    for m in PHRASINGS:
+    for i, m in enumerate(PHRASINGS, 1):
+        print(f"[{i}/{len(PHRASINGS)}] {m['q'][:60]}", flush=True)
         expected = manual_access_gap(source, seniors=m["expects_seniors"])
         t0 = time.perf_counter()
         result = ask(m["q"], client, source)
         seconds = time.perf_counter() - t0
+        print(f"    -> {seconds:.2f}s", flush=True)
         actual = (
             {f["properties"].get("tract") for f in result.geojson["features"]}
             if result.geojson else None

@@ -43,11 +43,19 @@ class LLMClient(Protocol):
 
 
 class AnthropicClient:
-    def __init__(self, model: str = MODEL, max_tokens: int = 8000, timeout: float = 120.0):
+    def __init__(
+        self,
+        model: str = MODEL,
+        max_tokens: int = 8000,
+        timeout: float = 120.0,
+        max_retries: int = 1,
+    ):
         import anthropic
 
-        self._client = anthropic.Anthropic(timeout=timeout)  # resolves ANTHROPIC_API_KEY / profiletimeout so a stalled connection
-        # raises APITimeoutError instead of hanging indefinitely.
+        # max_retries bounds the worst case: the SDK's default of 2 means a
+        # stalled connection can silently retry 3x, each with its own full
+        # timeout, before anything surfaces to the caller.
+        self._client = anthropic.Anthropic(timeout=timeout, max_retries=max_retries)
         self._model = model
         self.model = model  # public, for cost attribution
         self._max_tokens = max_tokens
