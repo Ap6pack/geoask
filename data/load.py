@@ -1,8 +1,8 @@
-"""Load GeoJSON POIs and tracts into PostGIS (Phase 0 pipeline entry point).
+"""Load GeoJSON POIs and tracts into PostGIS.
 
 This is intentionally minimal: it applies the schema and bulk-loads two GeoJSON
 files into the ``pois`` and ``tracts`` tables. The heavy lifting of *fetching*
-Overture/OSM POIs and Census/ACS tracts for a pilot bbox is upstream of this
+Overture/OSM POIs and Census/ACS tracts for a region's bbox is upstream of this
 (see data/README.md); this step is the "load and index" half, and it is what the
 integration tests and demo run against.
 

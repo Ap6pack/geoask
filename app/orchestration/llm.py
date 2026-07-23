@@ -17,8 +17,7 @@ from typing import Any, Protocol
 MODEL = "claude-opus-4-8"
 
 # USD per 1M tokens (input, output). Kept here so cost tracking has one source of
-# truth; update when pricing changes. The plan calls out LLM cost as a risk to
-# track per query from Phase 2 on.
+# truth; update when pricing changes.
 PRICING = {
     "claude-opus-4-8": (5.0, 25.0),
     "claude-sonnet-5": (3.0, 15.0),

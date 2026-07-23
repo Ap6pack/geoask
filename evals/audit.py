@@ -1,9 +1,9 @@
-"""Accuracy audit + measurement harness for the pilot (Phase 5).
+"""Accuracy audit + measurement harness.
 
 Runs the phrasing corpus through an orchestrator, times each query, compares the
 AI's answer to the deterministic manual-GIS baseline (``ground_truth``), and
-reports the metrics the plan calls for: query success rate, time-to-answer, and
-where it breaks. The plan's acceptance bar is ≥80% correct maps.
+reports query success rate, time-to-answer, and where it breaks. The default
+acceptance bar is ≥80% correct maps.
 
     ANTHROPIC_API_KEY=... python -m evals.audit      # audit the live model
     python -m evals.audit                            # offline: print the

@@ -1,6 +1,6 @@
 """Frontend serving + the no-config demo endpoint.
 
-These run with no API key and no database, so the whole Phase 3 surface is
+These run with no API key and no database, so the whole frontend surface is
 covered in CI: the page is served, its assets resolve, and /ask/demo returns a
 real orchestrated result the UI can render.
 """

@@ -11,8 +11,8 @@ scripted fake). On each turn the model either calls tools or finishes:
     assemble-> when it calls ``finish``, we return that layer's GeoJSON, the
               model's plain-English explanation, and the full step-by-step trace
 
-The trace is the transparency panel the plan calls non-negotiable: every tool
-call and its geometry-free result, in order.
+The trace is the transparency panel: every tool call and its geometry-free
+result, in order.
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ You never see or handle raw geometry — every tool takes and returns opaque lay
 handles (e.g. "layer_3") plus a summary (feature count, property names). Chain
 tools by passing handles between them.
 
-SCOPE: the MVP answers ACCESS-GAP questions — "which neighbourhoods are poorly
+SCOPE: GeoAsk answers ACCESS-GAP questions — "which neighbourhoods are poorly
 served by / far from <facility>, optionally among <demographic>". Users phrase
 this many ways; they all map to the same recipe. Treat all of these as the
 access-gap pattern:
@@ -62,7 +62,7 @@ services" — which service?) — call clarify with one short question and 2-4
 concrete options rather than guessing. Prefer defaulting; clarify sparingly.
 
 If a question is clearly NOT an access-gap question (e.g. routing, geocoding,
-unrelated), briefly say it's outside the current MVP scope instead of forcing a
+unrelated), briefly say it's outside what GeoAsk answers instead of forcing a
 chain. Otherwise, when the answer layer is ready, call finish — do not stop
 without calling it, and write the explanation for a non-technical reader."""
 
@@ -186,7 +186,7 @@ def ask(
 
     return finalize(AskResult(
         geojson=None,
-        explanation="Stopped: the plan did not converge within the step budget.",
+        explanation="I couldn't resolve this question within the step budget.",
         trace=trace,
         finished=False,
     ))

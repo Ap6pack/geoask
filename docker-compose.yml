@@ -1,5 +1,5 @@
-# Phase 0 dev environment: the API and a PostGIS database.
-# `docker compose up` gives you a running spatial DB and the primitives API.
+# Development environment: the app and a PostGIS database.
+# `docker compose up` gives you a running spatial DB and the app on port 8000.
 services:
   db:
     image: postgis/postgis:16-3.4

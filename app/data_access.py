@@ -65,7 +65,7 @@ def all_tracts(conn) -> dict[str, Any]:
     return _collection(rows, _TRACT_PROPS)
 
 
-# --- Phase 0 acceptance query ------------------------------------------------
+# --- proximity query ---------------------------------------------------------
 
 _TRACTS_NEAR_CATEGORY_SQL = """
     SELECT ST_AsGeoJSON(t.geom), t.geoid, t.population, t.pct_senior, t.median_income
@@ -79,7 +79,7 @@ _TRACTS_NEAR_CATEGORY_SQL = """
 
 
 def tracts_within_of_category(conn, category: str, meters: float) -> dict[str, Any]:
-    """Tracts within ``meters`` of any POI of ``category`` — the Phase 0
-    acceptance query, returned as GeoJSON ready for the primitives."""
+    """Tracts within ``meters`` of any POI of ``category``, returned as GeoJSON
+    ready for the primitives."""
     rows = _fetch(conn, _TRACTS_NEAR_CATEGORY_SQL, (category, meters))
     return _collection(rows, _TRACT_PROPS)

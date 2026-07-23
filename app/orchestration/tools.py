@@ -1,6 +1,6 @@
 """Tool schemas for LLM function calling, and the executor that runs them.
 
-The schemas mirror the Phase 1 primitives (and the two data-loading entry
+The schemas mirror the spatial primitives (and the two data-loading entry
 points) so the model plans in terms of the exact validated operations the engine
 supports — it cannot invent an operation, and it cannot pass raw geometry. Every
 tool takes/returns layer handles (see ``layers.py``).

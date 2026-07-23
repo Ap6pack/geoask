@@ -1,6 +1,4 @@
-"""The top phrasings real users try for the one MVP question type, plus a
-scorer. This is the Phase 4 "handle the top ~15 phrasings" corpus and the
-Phase 5 accuracy-audit seed.
+"""The top phrasings real users try for the access-gap question, plus a scorer.
 
 Each phrasing is a different way of asking the same access-gap question over the
 demo sample data. ``expects_seniors`` marks the ones that also constrain on the

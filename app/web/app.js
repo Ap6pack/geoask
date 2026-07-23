@@ -3,7 +3,7 @@
 // GeoAsk frontend: chat -> POST /ask -> render the answer layer + transparency
 // trace. State is a list of result layers the user can toggle; each /ask call is
 // independent (the backend is stateless per request), which is enough for the
-// MVP's "ask, refine, ask again" loop.
+// "ask, refine, ask again" loop.
 
 const PORTLAND = [-122.68, 45.52];
 const PALETTE = ["#2f6fed", "#e8590c", "#2f9e44", "#9c36b5", "#e03131", "#0c8599"];
@@ -57,8 +57,8 @@ const els = {
   layers: document.getElementById("layers"),
 };
 
-// The one MVP question, phrased several ways — all resolve to the same sample
-// access-gap result via /ask/demo, demonstrating phrasing robustness offline.
+// The same access-gap question phrased several ways — all resolve to the same
+// sample result via /ask/demo, demonstrating phrasing robustness offline.
 const SAMPLES = [
   "Neighbourhoods >10 min from a pharmacy with above-average seniors",
   "Where are the pharmacy deserts?",
@@ -190,7 +190,7 @@ function addUsage(container, usage) {
 }
 
 // Quick refinements of the current answer — the "now only show ones with >20%
-// seniors" loop from the plan, one tap.
+// seniors" loop, one tap.
 function addRefine(container, endpoint) {
   const isDemo = endpoint.includes("/demo");
   const refinements = isDemo
@@ -388,7 +388,7 @@ els.form.addEventListener("submit", (e) => {
 });
 
 // Render the sample-question chips. Most hit /ask/demo (same sample result),
-// showing the one MVP question type is robust to phrasing; one is deliberately
+// showing the access-gap question is robust to phrasing; one is deliberately
 // vague to show the engine asking a clarifying question.
 function addChip(text, onClick) {
   const chip = document.createElement("button");

@@ -1,6 +1,6 @@
-"""Phase 2 — the AI orchestration layer.
+"""The AI orchestration layer.
 
-Translates a plain-English question into a chain of Phase 1 primitive calls via
+Translates a plain-English question into a chain of spatial-primitive calls via
 LLM function calling. The model only ever calls the validated tools and only
 ever sees layer handles + summaries, never raw geometry.
 """

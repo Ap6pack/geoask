@@ -1,10 +1,10 @@
-"""End-to-end access-gap demo — the MVP question type, run by hand.
+"""End-to-end access-gap demo, run by hand.
 
 Question: "Which neighbourhoods are more than a 10-minute drive from a pharmacy
 and have an above-average senior population?"
 
-This chains the primitives exactly the way the Phase 2 orchestration layer will,
-and prints the transparency trace (the "what the AI did" panel) as it goes. It
+This chains the primitives directly (the same operations the orchestration layer
+drives from natural language) and prints the transparency trace as it goes. It
 uses small in-memory sample data so it runs with no database:
 
     python demo_access_gap.py

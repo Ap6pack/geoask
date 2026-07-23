@@ -1,8 +1,8 @@
 """GeoAsk API + frontend entry point.
 
-Exposes the deterministic spatial-primitive layer (Phase 1), the AI
-orchestration layer (Phase 2, ``/ask``), and serves the map + chat frontend
-(Phase 3) as static files. Run locally with:
+Exposes the deterministic spatial-primitive layer, the AI orchestration layer
+(``/ask``), and serves the map + chat frontend as static files. Run locally
+with:
 
     uvicorn app.main:app --reload   # UI at http://localhost:8000/
 """

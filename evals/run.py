@@ -6,8 +6,9 @@ database needed:
 
     ANTHROPIC_API_KEY=... python -m evals.run
 
-The Phase 4 target is that the top phrasings all resolve to a correct access-gap
-map without hand-holding; Phase 5 turns this into the documented accuracy audit.
+The target is that the top phrasings all resolve to a correct access-gap map
+without hand-holding. See ``evals.audit`` for the fuller accuracy audit against
+the manual-GIS baseline.
 """
 
 from __future__ import annotations

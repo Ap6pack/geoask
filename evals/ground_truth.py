@@ -1,15 +1,15 @@
 """The "manual GIS" baseline — deterministic reference answers.
 
-Phase 5's accuracy audit spot-checks the AI's maps against manual GIS analysis.
-This module *is* that manual analysis, encoded: it chains the tested primitives
-the way a competent analyst would, with no LLM, to compute the known-correct
-answer for each question type. The audit then measures how often the AI's plan
+The accuracy audit spot-checks the AI's maps against manual GIS analysis. This
+module *is* that manual analysis, encoded: it chains the tested primitives the
+way a competent analyst would, with no LLM, to compute the known-correct answer
+for each question type. The audit then measures how often the AI's plan
 reproduces this reference.
 
 Computing the baseline from the same validated primitives the AI orchestrates is
-the point: the primitives are the ground-truth spatial operations (Phase 1,
-tested against known outputs); what's under test in the pilot is whether the
-model *plans the right chain*, not whether the operations are correct.
+the point: the primitives are the ground-truth spatial operations (tested
+against known outputs); what's under test is whether the model *plans the right
+chain*, not whether the operations are correct.
 """
 
 from __future__ import annotations

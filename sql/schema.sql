@@ -1,5 +1,5 @@
--- GeoAsk PostGIS schema (Phase 0).
--- One pilot region's POIs and Census tracts, indexed for spatial queries.
+-- GeoAsk PostGIS schema.
+-- A region's POIs and Census tracts, indexed for spatial queries.
 
 CREATE EXTENSION IF NOT EXISTS postgis;
 

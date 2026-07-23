@@ -8,8 +8,8 @@ When no engine is configured, the primitive falls back to a straight-line buffer
 at a mode-typical speed, discounted for detour, and flags the result
 ``_isochrone_approx: true``. The fallback keeps the no-infrastructure demo and
 tests working, but it is always labelled so the transparency panel can tell the
-user which one produced the map — a plausible-but-wrong reachability map is
-exactly the failure mode the plan warns against.
+user which one produced the map — a plausible-but-wrong reachability map is the
+failure mode to avoid.
 
 Either way the signature is the same, so callers are unaffected by which backend
 runs.
